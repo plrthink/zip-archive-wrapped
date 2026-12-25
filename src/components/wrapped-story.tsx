@@ -23,6 +23,7 @@ export function WrappedStory() {
     "idle",
   );
   const touchStart = useRef<number | null>(null);
+  const slideRef = useRef<HTMLElement | null>(null);
 
   const goTo = useCallback((next: number) => {
     setIndex(Math.min(SLIDE_COUNT - 1, Math.max(0, next)));
@@ -35,6 +36,10 @@ export function WrappedStory() {
   const goPrev = useCallback(() => {
     setIndex((current) => Math.max(0, current - 1));
   }, []);
+
+  useEffect(() => {
+    slideRef.current?.scrollTo({ top: 0, left: 0 });
+  }, [index]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -143,7 +148,10 @@ export function WrappedStory() {
         onClick={goNext}
       />
 
-      <main className="relative z-20 mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col overflow-y-auto border-x border-[#e4e3de]">
+      <main
+        ref={slideRef}
+        className="relative z-20 mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col overflow-y-auto border-x border-[#e4e3de]"
+      >
         <div key={index} className="slide-enter flex min-h-full flex-1 flex-col">
           {index === 0 && <CoverSlide onOpen={goNext} />}
           {index === 1 && <DownloadsSlide />}
